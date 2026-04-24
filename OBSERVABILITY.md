@@ -1,18 +1,20 @@
 # Gözlemlenebilirlik / Observability
 
-Gözlemlenebilir sistemler inşa etmek geliştirme ekiplerinin uygulamanın ne kadar iyi performans gösterdiğini ölçebilmelerini sağlar. Gözlemlenebilirlik şu amaçlara hizmet eder:
+Gözlemlenebilir sistemler inşa etmek, geliştirme ekiplerinin uygulamanın ne kadar iyi çalıştığını anlayabilmesini sağlar. Gözlemlenebilirlik yaklaşımımız şu amaçlara hizmet eder:
 
-- Uygulama sağlığına bütünsel bir bakış sağlamak.
-- Müşteri için iş performansını ölçmeye yardımcı olmak.
-- Sistemin operasyonel performansını ölçmek.
-- Soruna hızlıca ulaşmak için hataları tespit ve teşhis etmek.
+- Uygulama sağlığına bütünsel bir bakış sağlamak
+- Müşteri etkisini ve iş performansını ölçmek
+- Sistemin operasyonel performansını izlemek
+- Sorunları hızlıca tespit edip teşhis etmek
 
-ATEZ'de Gözlemlenebilirlik Elastic Stack etrafında derlenmiştir. Loglar Kibanada toplanır, uygulamalarımız elastic-apm-agent ile metrikleri Elastic APM'e gönderir. Elastic APM tool'ları ile de bunları inceleriz. Alert'ler için Elastic APM kullanmıyoruz, ElastAlert isimli bir community plugin aktif, dilerseniz bununla alert'leri entegre edebilirsiniz.
+ATEZ'de gözlemlenebilirlik yaklaşımımızın merkezinde Elastic Stack vardır. Loglar Kibana'da toplanır; uygulamalarımız `elastic-apm-agent` ile metriklerini Elastic APM'e gönderir. Bu verileri Elastic APM araçları üzerinden inceleriz. Uyarı mekanizması için doğrudan Elastic APM kullanmıyoruz; bunun yerine ElastAlert kullanıyoruz. İhtiyaç halinde alert akışları bunun üzerine entegre edilebilir.
 
 ## Log Management
 
-Logları json structure'da basıyoruz, prod ortamlarda INFO ve üzeri seviyedeki logları, non-prod'da ise DEBUG seviyesindeki logları topluyoruz. Fluentd ile container'lardaki stdout ve stderr'e gönderilen her şey Elastic'de toplanır. Bazı durumlarda log seviyesini değiştirmek isteyebiliriz bu nedenle Log seviyesi code değişikliği yapmadan yönetilebiliyor olmalı. Bunun çalışması için logger.info, logger.debug gibi uygun seviyede loglamaya çalışalım, özellikle AI Coding Agent'lar için de LOG'lar problem çözümü için çok faydalı, bu nedenle local'de logger.debug problem tespitinde çok işinize yarayacaktır. cloud ortamlarında LOG_LEVEL genelde info olmalıdır, bir problem tespit etmeye çalıştığınız zaman bunu daha düşük bir seviyeye indirerek örneğin DEBUG çıktılarının da görünmesini sağlayabilirsiniz.
+Logları JSON formatında üretiriz. Prod ortamlarda `INFO` ve üzeri seviyedeki logları, Non-Prod ortamlarda ise `DEBUG` seviyesine kadar olan logları toplarız. Container'ların `stdout` ve `stderr` çıktıları Fluentd üzerinden Elastic Stack'e taşınır.
+
+Bazı durumlarda log seviyesini kod değişikliği yapmadan değiştirmek isteyebiliriz. Bu nedenle log seviyesi konfigürasyonla yönetilebilir olmalıdır. `logger.info`, `logger.debug` gibi uygun seviyelerde loglamak önemlidir. Özellikle AI coding agent'larla çalışırken loglar problem çözümünde ciddi zaman kazandırır. Local ortamda `DEBUG` seviyesi, sorun tespiti için çoğu zaman çok faydalıdır. Cloud ortamlarında varsayılan `LOG_LEVEL` genelde `info` olmalıdır; ihtiyaç halinde geçici olarak düşürülerek daha ayrıntılı çıktı alınabilir.
 
 ## Metrics
 
-kubernetes seviyesinde metric'leri prometheus ile topluyoruz, application seviyesinde is Elastic APM agent ile.
+Kubernetes seviyesindeki metrikleri Prometheus ile, uygulama seviyesindeki metrikleri ise Elastic APM agent ile toplarız.

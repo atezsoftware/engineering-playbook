@@ -1,29 +1,28 @@
 # DevOps Repo
 
-Projelerimizin DevOps süreçlerinde kullanılan ve ihtiyaç duyulan kaynakları bu projede yönetilir.
-Bu projede sadece `main` branch'i vardır. Environments dizin olarak yönetilir.
+Projelerimizin DevOps süreçlerinde kullandığı ortak konfigürasyonlar bu repoda yönetilir.
+Bu repoda yalnızca `main` branch'i bulunur. Ortamlar dizin bazında yönetilir.
 
 ```bash
 devops/
-├── dev/                  # project configuration for dev targets
-│   ├── [project1]/       # Parent folder for the project
+├── dev/                   # Dev ortamı konfigürasyonları
+│   ├── [project1]/
 │   │   ├── conf/
-│   │   │   └── dev.conf  # vault settings
+│   │   │   └── dev.conf   # Vault ayarları
 │   │   └── project1-values.yaml
 │   └── [project2]/
-├── prod/                 # project configuration for PROD targets
-│   ├── [project1]/       # Parent folder for the project
+├── prod/                  # Prod ortamı konfigürasyonları
+│   ├── [project1]/
 │   │   ├── conf/
-│   │   │   └── v1.conf   # vault settings
+│   │   │   └── v1.conf    # Vault ayarları
 │   │   └── project1-values.yaml
-│   └── [project-n]/      
-├── test-v1/              # project configuration for TEST-v1 targets
-├── test-v2/              # project configuration for TEST-v2 targets
-└── templates/            # Ortak Templates
-
+│   └── [project-n]/
+├── test-v1/               # Test-v1 ortamı konfigürasyonları
+├── test-v2/               # Test-v2 ortamı konfigürasyonları
+└── templates/             # Ortak template'ler
 ```
 
-## CONF Files
+## CONF dosyaları
 
 ```typescript
 {{- with secret "secret/project1/dev" -}}
@@ -34,13 +33,13 @@ export PG_DATABASE="{{ .Data.pg_database }}";
 {{- end }}
 ```
 
-Burada Vault'u configure ediyoruz, Vault'ta secretlari nereden alacağı, hangi keylerden alıp, hangi ENVIRONMENT değişkenlerine atacağı gösteriliyor.
+Burada Vault'u konfigüre ederiz. Hangi secret'ın nereden alınacağı, hangi key'in hangi environment variable'a yazılacağı bu dosyalarda tanımlanır.
 
-## VALUES.yaml
+## values.yaml
 
-Kubernetes ayarları (Helm Chart) buradan yönetiliyor.
-Kaynak ayarları, pod sayısı, ingress kuralları, health check, vault config hepsi buradan yönetilir.
-Ayrıca Dockerfile'da verdiğiniz start komutu burada ezilir, asıl start komutunu burada ayarlamanız gerekir.
+Kubernetes ve Helm Chart ayarları bu dosyadan yönetilir.
+Kaynak limitleri, replica sayısı, ingress kuralları, health check ayarları, Vault konfigürasyonu ve benzeri değerler burada tutulur.
+Ayrıca Dockerfile içinde verdiğiniz başlangıç komutu da burada override edilir; gerçek start komutunu çoğu zaman burada tanımlamanız gerekir.
 
 ```yaml
 app:
@@ -65,15 +64,15 @@ app:
       maxUnavailable: 0
   environment:
     enabled: true
-    parameters:       # Görünür olmasını istediğiniz ENVIRONMENT değerlerini buradan girebilirsiniz 
+    parameters: # Görünür olmasını istediğiniz environment değerlerini buradan girebilirsiniz
       - name: "NOT_SO_SECRET_SETTING"
         value: "value"
 
 ingress:
   enabled: true
   ingressClassName: kong
-  hosts: 
-  - dev-agsw.singlewindow.io
+  hosts:
+    - dev-agsw.singlewindow.io
   port: 80
   public:
     enabled: true
@@ -81,16 +80,15 @@ ingress:
       - key: konghq.com/strip-path
         value: "false"
     rules:
-    - path: /api/v1-0/public
-    - path: /api/v1-0/explorer
+      - path: /api/v1-0/public
+      - path: /api/v1-0/explorer
   private:
     enabled: true
     annotations:
       - key: konghq.com/plugins
         value: "oidcatez"
     rules:
-    - path: /api/v1-0/(?!public|explorer)(.*)
-
+      - path: /api/v1-0/(?!public|explorer)(.*)
 ```
 
-yukarıdaki **oidcatez** plugini private endpointlere geçerli bir Bearer tokensız trafik geçişine izin vermez.
+Yukarıdaki `oidcatez` plugini, private endpoint'lere geçerli bir Bearer token olmadan gelen trafiğe izin vermez.

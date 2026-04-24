@@ -1,49 +1,52 @@
-# Continous Integration and Continous Development
+# Continuous Integration and Continuous Delivery
 
-## Continous Integration
+CI/CD süreçlerimiz, geliştirme ve DevOps ekiplerinin birlikte yürüttüğü otomasyon odaklı bir akış olarak tasarlanır.
 
-CI'ı DevOps ekibi kuruyor bizim için, (yeni projeyle beraber resource tanımları, yönlendirme vs gibi tanımlamalar da gerektiği için), önceleri Jenkins kullanıyorduk, güncel olarak Github Actions kullanıyoruz, prod ve dev için iki ayrı runner'ımız var, yeni projelerde runner yerine AWS CodeBuild kullanılıyor.
+## Continuous Integration
 
-Monorepo içinde duruyor github action'ları, deployment branch'larına bağlı trigger'lar tanımlı olduğu için git push'la beraber tetiklenen bir süreç vardır, ayrıca GitHub üzerinde action'ı kendiniz de tetikleyebilirsiniz. Dockerfile da aynı şekilde repo içinde duruyor, kendimiz hazırlıyoruz.
+CI altyapısı DevOps ekibi tarafından hazırlanır. Yeni projelerde resource tanımları, yönlendirmeler ve ortam hazırlıkları da bu sürecin bir parçasıdır. Geçmişte Jenkins kullanıyorduk; güncel projelerde GitHub Actions, bazı yeni projelerde ise AWS CodeBuild kullanıyoruz.
 
-Projelerin kendi repoları dışında devops repomuz da CI/CD süreçlerinde kullanılır, environment variable'ları ve k8s konfigürasyonu bu projede merkezi olarak yönetilir. devops reposunda dev, test, prod gibi directory'ler içinde ayrı configurasyonlar tutulur.
+Monorepo yapısında GitHub Actions tanımları repo içinde tutulur. Deployment branch'lerine bağlı trigger'lar sayesinde `git push` ile pipeline tetiklenir. Gerekirse GitHub üzerinden action manuel olarak da çalıştırılabilir. Dockerfile'lar da repo içinde tutulur ve ekip tarafından yönetilir.
 
-Build Otomasyonu şunları içermelidir;
+Projelerin kendi repolarına ek olarak DevOps repomuz da CI/CD akışının parçasıdır. Environment variable'lar ve Kubernetes konfigürasyonları bu repoda merkezi olarak yönetilir. `dev`, `test` ve `prod` dizinlerinde ortama özel konfigürasyonlar tutulur.
 
-- Build Task
-- Unit Test
-- Style Check (Linters & Formatters)
+Build otomasyonu en az şunları içermelidir:
+
+- Build adımı
+- Unit testler
+- Style check (`linter` ve `formatter`)
 
 ## Amaç
 
-CI Otomasyonu yazılım yaşam döngüsünün (SDLC) ayrılmaz bir parçasıdır ve amacı, derleme entegrasyon hatalarını azaltmak ve bir geliştirici ekibi genelinde hızı en üst düzeye çıkarmaktır.
-Sağlam bir derleme otomasyon pipeline'ı şunları yapar:
+CI otomasyonu, yazılım yaşam döngüsünün ayrılmaz bir parçasıdır. Temel amacı entegrasyon hatalarını azaltmak ve ekip genelinde geliştirme hızını artırmaktır.
 
-- Ekip hızını artırır
-- Entegrasyon problemlerini önler
-- Yayın tarihlerindeki son dakika kaosundan kaçınır
-- Yerel değişikliklerin sistem genelindeki etkisi için hızlı bir geri bildirim döngüsü sağlar
-- Derleme ve dağıtım (deployment) aşamalarını birbirinden ayırır
-- Derleme hataları / başarıları etrafında metrikleri ölçer ve raporlar
-- Ekip genelinde görünürlüğü artırarak daha sıkı bir iletişim sağlar
-- İnsan hatalarını azaltır; ki bu muhtemelen derlemeleri otomatikleştirmenin en önemli kısmıdır.
+Sağlam bir build pipeline'ı şunları sağlar:
 
-## Continous Delivery
+- Ekip hızını artırır.
+- Entegrasyon problemlerini azaltır.
+- Yayın tarihlerindeki son dakika kaosunu önler.
+- Yerel değişikliklerin sistem genelindeki etkisi için hızlı geri bildirim sağlar.
+- Build ve deployment aşamalarını birbirinden ayırır.
+- Build başarıları ve hataları etrafında metrik üretir.
+- Ekip genelinde görünürlüğü artırarak iletişimi güçlendirir.
+- İnsan hatasını azaltır.
 
-Kalite testini geçen geliştirmeleri, hızlı ve kontrollü bir şekilde canlıya almak istiyoruz, yeni bir feature çıktığımız zaman business tarafıyla organize etmemiz gerekir, diğer durumlarda bugfix,observability, performans gibi farklı nedenlerle yapılan geliştirmeleri müşteriyi etkilemeyecek şekilde hızlıca canlıya çıkabiliriz.
+## Continuous Delivery
 
-### Secrets, Vault
+Kalite kontrolünden geçen geliştirmeleri hızlı ve kontrollü şekilde canlıya alabilmek isteriz. Yeni bir feature yayına alınırken business tarafıyla koordinasyon gerekir. Bugfix, observability veya performans gibi geliştirmeler ise müşteriyi mümkün olduğunca etkilemeden ve kontrollü biçimde yayına alınabilmelidir.
 
-devops projesinde vault'un export edeceği secret'ları ayarlarız, deploy edilen kod, uygulamadan önce bu secret'ları yükler.
+### Secrets / Vault
 
-Örnek bir docker start komutu;
+DevOps projesinde Vault'tan export edilecek secret'ları tanımlarız. Deploy edilen uygulama, başlamadan önce bu secret'ları yükler.
 
-``` bash
+Örnek bir başlangıç komutu:
+
+```bash
 bash -c 'source /vault/secrets/config && npm start'
 ```
 
-shell ile sizde şu şekilde bu secret'ları yetki dahilinde kontrol edebilirsiniz.
+Yetkiniz varsa container içinde şu şekilde kontrol edebilirsiniz:
 
-``` bash
+```bash
 cat /vault/secrets/config
 ```

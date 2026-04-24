@@ -1,14 +1,13 @@
-# INFRASTRUCTURE Teknik Alt Yapı
+# Infrastructure / Teknik Altyapı
 
-Ana altyapımız AWS üzerinde, bir de Turkcell Cloud üzerindeki altyapıda çalışan servislerimiz var (MSSQL, FTP, S/FTP gibi). Bu iki yapı bir birine site-to-site VPN ile bağlı.
+Ana altyapımız AWS üzerinde çalışır. Buna ek olarak Turkcell Cloud üzerinde çalışan bazı servislerimiz de vardır (`MSSQL`, `FTP`, `SFTP` vb.). Bu iki yapı site-to-site VPN ile birbirine bağlıdır.
 
-## ENVIRONMENTS / Ortamlar
+## Environments / Ortamlar
 
-İki Ana Ortamımız var, Prod ve Non-Prod.
+İki ana ortamımız vardır: `Prod` ve `Non-Prod`.
 
-**Non-Prod** ortamı hem development hem de test/demo için kullanıyoruz. Yani örneğin Non-Prod için de bir tane postgres servisi olmasına rağmen burada db oluştururken test ve dev prefixleriyle 2 ayrı ortam gibi kullanmaya çalışıyoruz. `dev-agsw` ve `test-agsw` gibi.
-Aynı yöntemi minio, redis, rabbitmq, vault gibi servislerde de kullanıyoruz.
+**Non-Prod** ortamını development, test ve demo amaçlarıyla kullanırız. Örneğin tek bir PostgreSQL servisi olsa bile veritabanlarını `dev-...` ve `test-...` prefix'leriyle ayırarak iki farklı kullanım alanı gibi yönetiriz. Aynı yaklaşımı MinIO, Redis, RabbitMQ ve Vault gibi servislerde de uygularız.
 
-**Prod** ortamı başka bir amaçla kullanılmıyor.
+**Prod** ortamı yalnızca canlı trafik için kullanılır; başka bir amaçla paylaşılmaz.
 
-Uygulamalarımız kubernetes üzerinde deploy edilir, rolling update ile.
+Uygulamalarımız Kubernetes üzerinde deploy edilir ve rolling update stratejisiyle güncellenir.

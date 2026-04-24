@@ -1,35 +1,34 @@
 # Resources
 
-## PROD
+## Prod
 
-- https://rancher.prod.singlewindow.io - aws'deki kubernetes ortamı
-- https://vault.prod.singlewindow.io - HashiCorp Vault - uygulama secret'ları
-- https://mq.prod.singlewindow.io - RabbitMQ Management console
-- https://prod-minio.singlewindow.io - MinIO
-- https://prometheus.prod.singlewindow.io - Prometheus
-- https://grafana.prod.singlewindow.io - Grafana
-- https://kibana.prod.singlewindow.io - Elastic Stack
-- https://sonar.singlewindow.io - SonarQube
-- redis.prod.singlewindow.io - Redis
-- https://login.singlewindow.io - Keycloak
-- psql.prod.singlewindow.io - Postgres
-- mysql
-- https://nexus.singlewindow.io - Nexus
+- [Rancher](https://rancher.prod.singlewindow.io) - AWS üzerindeki Kubernetes ortamı
+- [Vault](https://vault.prod.singlewindow.io) - HashiCorp Vault; uygulama secret'ları
+- [RabbitMQ](https://mq.prod.singlewindow.io) - RabbitMQ management console
+- [MinIO](https://prod-minio.singlewindow.io) - MinIO
+- [Prometheus](https://prometheus.prod.singlewindow.io) - Prometheus
+- [Grafana](https://grafana.prod.singlewindow.io) - Grafana
+- [Kibana](https://kibana.prod.singlewindow.io) - Elastic Stack
+- [SonarQube](https://sonar.singlewindow.io) - SonarQube
+- `redis.prod.singlewindow.io` - Redis
+- [Keycloak](https://login.singlewindow.io) - Keycloak
+- `psql.prod.singlewindow.io` - PostgreSQL
+- `mysql` - MySQL
+- [Nexus](https://nexus.singlewindow.io) - Nexus
 
-## NON-PROD / DEV
+## Non-Prod / Dev
 
-- https://rancher.dev.singlewindow.io - aws'deki kubernetes ortamı
-- https://vault.dev.singlewindow.io - HashiCorp Vault - uygulama secret'ları
-- https://mq.dev.singlewindow.io - RabbitMQ Management console
-- https://dev-minio.singlewindow.io - MinIO
-- https://prometheus.dev.singlewindow.io - Prometheus
-- https://grafana.dev.singlewindow.io - Grafana
-- https://kibana.prod.singlewindow.io - Elastic Stack (Same)
-- https://sonar.singlewindow.io - SonarQube
-- redis.dev.singlewindow.io - Redis
-- https://dev-kc.singlewindow.io - Keycloak
-- psql.dev.singlewindow.io - Postgres
-- mysql
+- [Rancher](https://rancher.dev.singlewindow.io) - AWS üzerindeki Kubernetes ortamı
+- [Vault](https://vault.dev.singlewindow.io) - HashiCorp Vault; uygulama secret'ları
+- [RabbitMQ](https://mq.dev.singlewindow.io) - RabbitMQ management console
+- [MinIO](https://dev-minio.singlewindow.io) - MinIO
+- [Prometheus](https://prometheus.dev.singlewindow.io) - Prometheus
+- [Grafana](https://grafana.dev.singlewindow.io) - Grafana
+- [Kibana](https://kibana.prod.singlewindow.io) - Elastic Stack (ortak endpoint)
+- [SonarQube](https://sonar.singlewindow.io) - SonarQube
+- `redis.dev.singlewindow.io` - Redis
+- [Keycloak](https://dev-kc.singlewindow.io) - Keycloak
+- `psql.dev.singlewindow.io` - PostgreSQL
+- `mysql` - MySQL
 
-
-Bu sistemlerde auth kontrolü ATEZ LDAP entegrasyonu ile yapılmaktadır.
+Bu sistemlerde kimlik doğrulama ATEZ LDAP entegrasyonu üzerinden yapılır.

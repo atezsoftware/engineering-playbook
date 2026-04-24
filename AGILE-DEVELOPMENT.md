@@ -1,20 +1,22 @@
 # Agile Development
 
-Atez’de Agile prensipleriyle çalışırız. Sprint planlama, günlük stand-up ve retrospektiflerle sürekli iyileşmeyi hedefleriz. Takip için JIRA kullanır, dokümantasyon ve bilgi paylaşımı için Confluence’tan yararlanırız.
+ATEZ'de Agile prensiplerle çalışırız. Sprint planlama, günlük stand-up ve retrospektiflerle sürekli iyileşmeyi hedefleriz. Takip için Jira, dokümantasyon ve bilgi paylaşımı için Confluence kullanırız.
 
-Fibonacci sistemi ile task'ları puanlarız, 1 ile 21 arası.
-Standard Jira akışına ilave olarak dev-done, test/review gibi ek adımlarımız vardır.
+İşleri Fibonacci ölçeğiyle 1 ile 21 arasında puanlarız. Standart Jira akışına ek olarak `dev-done` ve `test/review` gibi adımlar da kullanırız.
 
-Git dokümanında anlatıldığı gibi ticketlar için branch açıp PR/Code Review süreciyle tamamlarız.
+Git dokümanında anlatıldığı gibi, her ticket için branch açar ve işi PR / Code Review süreciyle tamamlarız.
 
 ## Code Review / PR
 
-Geliştirmeleri tamamladığımızda ekip arkadaşlarımıza PR açıp Code Review sürecinden geçmesini sağlarız.
+Geliştirmeyi tamamladığımızda ekip arkadaşlarımıza PR açar ve işin Code Review sürecinden geçmesini sağlarız.
 
-Ekstra bir (veya birkaç) çift gözün bakması her zaman iyidir, olası hataları erkenden (henüz local branch'inizdeyken) yakalamamızı sağlar.
+Code Review bize şunları sağlar:
 
-Yaptığımız geliştirmenin, izlediğimiz yöntemin, eklediğimiz paketin takım arkadaşlarımızla paylaşılmasını sağlar. Böylece takım arkadaşlarımız benzer bir problemler veya geliştirmeyle karşı karşıya kaldığında benzer şekilde çözüm uygular, hem aynı geliştirme dilini konuşmuş oluruz hem de yeni teknoloji/yöntem'le ekstra kompleksite sokmamış oluruz.
+- Hataları henüz local branch aşamasındayken daha erken yakalamak
+- Kullanılan yaklaşımı, paketi ve teknik kararları ekip içinde görünür kılmak
+- Benzer problemlerde ortak bir geliştirme dili oluşturmak
+- Kod hakimiyetini ekip geneline yaymak
 
-Aynı zamanda review sayesinde ekip'te kod hakimiyetini artırmış oluruz.
+Böylece ekip, benzer bir problemle karşılaştığında daha tutarlı çözümler üretir ve gereksiz teknoloji çeşitliliğinin önüne geçilir.
 
-[Code Review](https://google.github.io/eng-practices/review/reviewer/)
+[Code Review rehberi](https://google.github.io/eng-practices/review/reviewer/)

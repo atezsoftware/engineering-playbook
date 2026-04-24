@@ -1,43 +1,37 @@
-# Cultural Foundation - Kültür
+# Engineering Playbook
 
-ATEZ yazılım ekibi olarak;
+ATEZ yazılım ekibinin ortak çalışma prensipleri, geliştirme standartları ve operasyonel notları bu repoda toplanır.
+Amaç, ekip içinde ortak bir dil oluşturmak, projeler arası geçişi kolaylaştırmak ve kararları daha tutarlı hale getirmektir.
 
-- Kod kalitesini yüksek tutarız,
-- Kodun anlaşılabilir ve değişime açık olmasını sağlarız,
-- Ekip arkadaşlarımızla sıkı çalışır, yardım etmekten ve almaktan kaçınmayız.
+## Kültür
 
-## Tekerleği yeniden keşfetmeyin
+ATEZ yazılım ekibi olarak:
 
-Öncelikle ekip içinde önceden kabul görmüş çözümler varsa, onu tercih edin, yoksa açık kaynak çözümlerden community'si iyi ve destek gören bir çözümü tercih edin. Bu demek değildir ki değişime kapalıyız, ama her projeyi ayrı tool'larla yaparsak projeler arası geçişlerde çok zorlanırız.
+- Kod kalitesini yüksek tutarız.
+- Kodun anlaşılır ve değişime açık olmasını hedefleriz.
+- Ekip arkadaşlarımızla yakın çalışır, yardım istemekten ve yardım etmekten kaçınmayız.
 
-## Automate
+## Temel Prensipler
 
-Eğer otomasyon yapabiliyorsunuz, yapın. Unutmayın, otomasyonla çözülen sorunları iyi dokümante etmeliyiz, problemi otomasyonla çözdüğümüz için buna aşinalık ve sahiplik zamanla azalıyor ve problem çözme veya değiştirme yeteneğimizde buna bağlı olarak kaybolabiliyor.
+### Tekerleği yeniden keşfetmeyin
 
-## Git ve Github
+Ekip içinde daha önce kabul görmüş bir çözüm varsa önce onu tercih ederiz. Böyle bir çözüm yoksa, topluluğu güçlü ve destek gören açık kaynak alternatiflere yöneliriz. Değişime kapalı değiliz; ancak her projede farklı araçlar kullanmak, projeler arası geçişi zorlaştırır ve bakım maliyetini artırır.
 
-[Git ve Branching](./GIT.md)
+### Otomasyon
 
-## Agile Development
+Otomasyon yapılabiliyorsa yaparız. Bununla birlikte, otomasyonla çözülen süreçleri iyi dokümante etmek de gerekir. Aksi halde zamanla aşinalık ve sahiplik azalır; problem çözme ve değişiklik yapma yeteneğimiz zayıflar.
 
-[Agile Development](./AGILE-DEVELOPMENT.md)
+## Dokümanlar
 
-## Environments
+- [Git ve Branching](./GIT.md)
+- [Agile Development](./AGILE-DEVELOPMENT.md)
+- [CI/CD](./CI-CD.md)
+- [DevOps](./DEVOPS.md)
+- [Environments](./ENVIRONMENTS.md)
+- [Observability](./OBSERVABILITY.md)
+- [Kaynaklar ve Sunucular](./RESOURCES.md)
 
-[Environments](./ENVIRONMENTS.md)
+## İleride detaylandırılacak konular
 
-# CI/CD
-
-[Continous Integration & Continous Development](CI-CD.md)
-
-## Observability
-
-[Observability](./OBSERVABILITY.md)
-
-## Resources
-
-[Kaynaklar, Sunucular](RESOURCES.md)
-
-## Commit Messages: Advocate for a standard (e.g., Conventional Commits) to make history readable and enable automated changelogs
-
-## The Change Management
+- Commit mesaj standardı
+- Change management yaklaşımı
