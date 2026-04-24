@@ -8,11 +8,11 @@ ATEZ yazılım ekibi olarak;
 
 ## Tekerleği yeniden keşfetmeyin
 
-Öncelikle ekip içinde önceden kabul görmüiş çözümler varsa, onu tercih edin, yoksa açık kaynak çözümlerden community'si iyi ve destek gören bir çözümü tercih edin. Bu demek değildir ki değişime kapalıyız, ama her projei ayrı tool'larla yaparsak projeler arası geçişlerde çok zorlanırız.
+Öncelikle ekip içinde önceden kabul görmüş çözümler varsa, onu tercih edin, yoksa açık kaynak çözümlerden community'si iyi ve destek gören bir çözümü tercih edin. Bu demek değildir ki değişime kapalıyız, ama her projeyi ayrı tool'larla yaparsak projeler arası geçişlerde çok zorlanırız.
 
 ## Automate
 
-Eğer otomasyon yapabiliyorsunuz, yapın. Unutmayın, otomasyonla çözülen sorunları yi dokümante etmemiliyiz, problemi otomasyonla çözdüğümüz için buna aşınalık ve sahiplik zamanla azalıyor ve problem çözme veya değiştirme yeteneğimizde buna bağlı olarak kaybolabiliyor.
+Eğer otomasyon yapabiliyorsunuz, yapın. Unutmayın, otomasyonla çözülen sorunları iyi dokümante etmeliyiz, problemi otomasyonla çözdüğümüz için buna aşinalık ve sahiplik zamanla azalıyor ve problem çözme veya değiştirme yeteneğimizde buna bağlı olarak kaybolabiliyor.
 
 ## Git ve Github
 

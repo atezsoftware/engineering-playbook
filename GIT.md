@@ -99,6 +99,97 @@ tum merge'ler pull request (PR) ile yapılır, PR açmadan once 'rebase' etmeniz
 
 PR'lari onayladığınızda ise, squash and merge seçenegi ile merge etmeniz bu degişikliğin geri alınması gibi senaryolarda yardımcı olacaktır. Ayrıca temiz ve düz bir history oluşmasını sağlar.
 
+### integration branch kullanimi
+
+Bazen kendi değişikliklerinizi deployment branch'lerine taşımak için geçici bir integration branch açmanız gerekebilir. Amaç, kendi feature branch'inizi gereksiz merge commit'lerle kirletmeden `develop` veya `test/v1` gibi hedef branch'lere taşıma yapabilmektir.
+
+Örnek isimlendirme şu şekilde olabilir:
+
+```bash
+feat/JIRA-123_origin-relation-matrix
+feat/JIRA-123-integration
+```
+
+Bu durumda `feat/JIRA-123-integration` branch'i feature branch'inizden açılır; deployment'a çıkmak için gereken merge commit'leri bu branch üzerinde tutulur. Böylece asıl feature branch'iniz daha temiz kalır, hedef deployment branch'e taşımayı ise integration branch üzerinden yaparsınız.
+
+Alternatif olarak kendi branch'inizi geçici olarak merge commit'li hale getirip, işiniz bittikten sonra branch geçmişini temizlemek için `git push --force-with-lease` kullanabilirsiniz. Bu yöntem sadece size ait veya ekipçe koordine edilmiş branch'lerde kullanılmalıdır; başkalarının aktif kullandığı branch'lerde history rewrite yapmak doğru değildir.
+
+Bu yaklaşım `main`'e merge süreci için geçerli değildir. `main`'e gidecek gerçek çalışma branch'i feature branch'inizin kendisi olmalıdır. İş tamamlandığında branch zaten merge edilecek ve sonrasında silinecektir.
+
+### git worktree kullanimi
+
+`git worktree`, aynı repository için birden fazla çalışma dizini açmanıza imkan verir. Bu sayede tek bir branch üzerinde çalışırken işinizi yarım bırakıp stash almak veya branch değiştirip çalışma alanını kirletmek zorunda kalmadan, başka bir branch'i ayrı bir dizinde açarak çalışabilirsiniz.
+
+Bu yöntem özellikle iki durumda faydalıdır:
+
+- Aynı anda birden fazla feature üzerinde çalışmanız gerektiğinde
+- Bir feature üzerinde çalışırken acil bir bug veya hotfix ihtiyacı çıktığında
+
+Örneğin bir feature üzerinde çalışırken canlıda kritik bir problem çıktıysa, mevcut değişikliklerinizi kenara toplamaya çalışmak yerine yeni bir worktree açıp hotfix branch'inizi orada hazırlayabilirsiniz.
+
+```bash
+# main'den yeni bir feature branch'i için ayri worktree
+git worktree add ../my-project-feature-456 -b feat/JIRA-456_new-feature main
+
+# release branch'inden hotfix için ayri worktree
+git worktree add ../my-project-hotfix-789 -b hotfix/JIRA-789_critical-issue release/vx
+```
+
+Bu yaklaşımın avantajı, her iş parçasının kendi çalışma dizininde ve kendi branch'inde izole kalmasıdır. Böylece bir feature üzerinde node_modules, build çıktıları, local config farkları veya yarım kalmış değişiklikler varken başka bir işe geçmek daha güvenli olur.
+
+`worktree`, feature branch kullanımının yerine geçmez; tam tersine onu daha rahat kullanmanızı sağlar. Her worktree için ayrı bir branch açmanız önerilir. Git zaten aynı branch'in aynı anda birden fazla worktree'de aktif olmasını varsayılan olarak engeller; bu korumayı zorlamaya çalışmak yerine her iş için ayrı branch açmak daha doğru yaklaşımdır.
+
+İşiniz bittiğinde aktif worktree'leri görmek ve artık gerekmeyenleri kaldırmak için şu komutları kullanabilirsiniz:
+
+```bash
+git worktree list
+git worktree remove ../my-project-feature-456
+```
+
 ## resetting
 
 develop ve test branch'lari deployment branch'laridir, bu branch'lariistediğiniz zaman main'den resetleyebiliyor olmalısınız. Her sprint sonunda bu işlemin yapılması önerilir, reset sonrasın çalışma devam eden deploy edilmiş branch'leri tekrar birleştirmek gerekecektir.
+
+## Akış Diyagramı
+
+Aşağıdaki akışta feature branch her zaman `main`'den çıkar. Aynı feature branch önce `develop` ortamına deploy edilmek için, ardından `test/v1` ortamında kabul testi almak için kullanılır. Test onayı geldikten sonra feature branch tekrar `main`'e merge edilir; prod'a çıkış ise zamanı geldiğinde `main`'in `release/vx` branch'ine alınmasıyla yapılır.
+
+Doğrudan `develop`/`dev` branch'i üzerinde geliştirme yapmak doğru değildir. Bu durumda branch üzerinde biriken test edilmemiş değişiklikler birbirine karışır; tek bir feature'ı güvenle ayırıp `main` ve sonrasında prod akışına taşımak mümkün olmaz.
+
+### Onerilen akis
+
+```mermaid
+flowchart TD
+  M[main]
+  F[feat/JIRA-123_ornek-feature]
+  D[develop<br/>DEV deployment branch]
+  T[test/v1<br/>TEST deployment branch]
+  OK{Test onayi var mi?}
+  R[release/vx]
+  P[PROD environment]
+
+  M -->|branch cikar| F
+  F -->|DEV'e deploy etmek icin merge et| D
+  F -->|TEST'e deploy etmek icin merge et| T
+  T --> OK
+  OK -->|evet| M
+  OK -->|hayir, gelistirmeye devam| F
+  M -->|release zamani| R
+  R -->|deploy| P
+```
+
+---
+
+### Yanlis akis: dev branch'inde dogrudan gelistirme
+
+```mermaid
+flowchart TD
+  D2[develop/dev]
+  U[Test edilmemis feature'lar<br/>A + B + C]
+  Q{Tek bir feature<br/>guvenle ayrisilabiliyor mu?}
+  N[Hayir<br/>main'e ve prod'a<br/>tasinamaz]
+
+  D2 -->|dogrudan commit| U
+  U --> Q
+  Q -->|hayir| N
+```

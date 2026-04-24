@@ -2,7 +2,7 @@
 
 Atez’de Agile prensipleriyle çalışırız. Sprint planlama, günlük stand-up ve retrospektiflerle sürekli iyileşmeyi hedefleriz. Takip için JIRA kullanır, dokümantasyon ve bilgi paylaşımı için Confluence’tan yararlanırız.
 
-Fibonacci sistemi ile task'ları puanlarız, 0.5 ile 21 arası.
+Fibonacci sistemi ile task'ları puanlarız, 1 ile 21 arası.
 Standard Jira akışına ilave olarak dev-done, test/review gibi ek adımlarımız vardır.
 
 Git dokümanında anlatıldığı gibi ticketlar için branch açıp PR/Code Review süreciyle tamamlarız.

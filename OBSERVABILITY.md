@@ -11,7 +11,7 @@ ATEZ'de Gözlemlenebilirlik Elastic Stack etrafında derlenmiştir. Loglar Kiban
 
 ## Log Management
 
-Logları json structure'da basıyoruz, prod ortamlarda INFO ve üzeri seviyedeki logları, non-prod'da ise DEBUG seviyesindeki logları topluyoruz. Fluentd ile container'lardaki stdout ve stderr'e gönderilen her şey Elastic'de toplanır. Bazı durumlarda log seviyesini değiştirmek isteyebiliriz bu nedenle Log seviyesi code değişikliği yapmadan yönetilebiliyor olmalı.
+Logları json structure'da basıyoruz, prod ortamlarda INFO ve üzeri seviyedeki logları, non-prod'da ise DEBUG seviyesindeki logları topluyoruz. Fluentd ile container'lardaki stdout ve stderr'e gönderilen her şey Elastic'de toplanır. Bazı durumlarda log seviyesini değiştirmek isteyebiliriz bu nedenle Log seviyesi code değişikliği yapmadan yönetilebiliyor olmalı. Bunun çalışması için logger.info, logger.debug gibi uygun seviyede loglamaya çalışalım, özellikle AI Coding Agent'lar için de LOG'lar problem çözümü için çok faydalı, bu nedenle local'de logger.debug problem tespitinde çok işinize yarayacaktır. cloud ortamlarında LOG_LEVEL genelde info olmalıdır, bir problem tespit etmeye çalıştığınız zaman bunu daha düşük bir seviyeye indirerek örneğin DEBUG çıktılarının da görünmesini sağlayabilirsiniz.
 
 ## Metrics
 

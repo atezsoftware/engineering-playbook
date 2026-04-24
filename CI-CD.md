@@ -2,7 +2,7 @@
 
 ## Continous Integration
 
-CI'ı DevOps ekibi kuruyor bizim için, (yeni projeyle beraber resource tanımları, yönlendirme vs gibi tanımlamalar da gerektiği için), önceleri Jenkins kullanıyorduk, güncel olarak Github Actions kullanıyoruz, prod ve dev için iki ayrı runner'ımız var, yeni projelerde runner yerine AWS CodeDeploy kullanılıyor.
+CI'ı DevOps ekibi kuruyor bizim için, (yeni projeyle beraber resource tanımları, yönlendirme vs gibi tanımlamalar da gerektiği için), önceleri Jenkins kullanıyorduk, güncel olarak Github Actions kullanıyoruz, prod ve dev için iki ayrı runner'ımız var, yeni projelerde runner yerine AWS CodeBuild kullanılıyor.
 
 Monorepo içinde duruyor github action'ları, deployment branch'larına bağlı trigger'lar tanımlı olduğu için git push'la beraber tetiklenen bir süreç vardır, ayrıca GitHub üzerinde action'ı kendiniz de tetikleyebilirsiniz. Dockerfile da aynı şekilde repo içinde duruyor, kendimiz hazırlıyoruz.
 
